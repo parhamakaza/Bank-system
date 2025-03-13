@@ -1,2 +1,0 @@
-{"username":"parham","password":"0","wealth":33000}
-{"actionT":"deposit","amount":33000,"date":"2025/03/12 09:11:50"}
