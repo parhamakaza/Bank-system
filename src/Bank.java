@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class Bank {
 
     public static boolean checkUsername(String name){
-        File user = new File(name+".txt");
+        File user = new File("Bank\\usersfiles\\"+ name +".txt");
         if(user.exists()){
             return true;
         }else{
@@ -22,7 +22,7 @@ public class Bank {
     public static ArrayList<String> holeFileReader(String username){
         ArrayList<String> file = new ArrayList<>();
         //File userFile = new File(user.username+".txt");
-        try(BufferedReader reader = new BufferedReader(new FileReader(username+".txt"))){
+        try(BufferedReader reader = new BufferedReader(new FileReader("Bank\\usersfiles\\"+ username+".txt"))){
             String line;
             while((line = reader.readLine() )!= null){
                 file.add(line);
@@ -37,7 +37,7 @@ public class Bank {
         ArrayList<String> prevfile = holeFileReader(user.username);
         String newInfo = "{\"username\":"+"\""+user.username+"\""+",\"password\":"+"\""+user.password+"\""+",\"wealth\":"+user.wealth+"}";
         prevfile.set(0, newInfo);
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(user.username+".txt"))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("Bank\\usersfiles\\"+user.username+".txt"))) {
             for (String line : prevfile) {
                 writer.write(line);
                 writer.newLine();
@@ -50,7 +50,7 @@ public class Bank {
     public static User userInfoReader(String userName)throws Exception{
         HashMap<String, String> myHashMap = new HashMap<>();
         Scanner infoRedaer;
-        File user = new File(userName+".txt");
+        File user = new File("Bank\\usersfiles\\"+userName+".txt");
         infoRedaer = new Scanner(user);
         String info = infoRedaer.nextLine();
         infoRedaer.close();
@@ -69,7 +69,7 @@ public class Bank {
     } */
     
     public static void depositHistory(User user, int money) throws Exception{
-        File userFile = new File(user.username+".txt");
+        File userFile = new File("Bank\\usersfiles\\"+ user.username +".txt");
         FileWriter writer = new FileWriter(userFile ,true);
         String date = Dategiver.date();
         writer.write("{\"actionT\":\"deposit\"," + "\"amount\":" + money + ",\"date\":" + "\""+date+"\"" + "}\n");
@@ -79,7 +79,7 @@ public class Bank {
     }
     
     public static void withdrawtHistory(User user, int money) throws Exception{
-        File userFile = new File(user.username+".txt");
+        File userFile = new File("Bank\\usersfiles\\" + user.username + ".txt");
         FileWriter writer = new FileWriter(userFile ,true);
         String date = Dategiver.date();
         writer.write("{\"actionT\":\"withdarw\"," + "\"amount\":" + money + ",\"date\":" + "\"" + date + "\"" + "}\n");
@@ -89,15 +89,15 @@ public class Bank {
     }
    
     public static void transferHistory(User user,User user2 ,int money) throws Exception{
-        File userFile = new File(user.username+".txt");
+        File userFile = new File("Bank\\usersfiles\\" + user.username+".txt");
         FileWriter writer = new FileWriter(userFile ,true);
         String date = Dategiver.date();
-        File user2File = new File(user2.username+".txt");
+        File user2File = new File("Bank\\usersfiles\\" + user2.username + ".txt");
         FileWriter writer2 = new FileWriter(user2File ,true);
         user.wealth = user.wealth - money;
         user2.wealth = user2.wealth + money;
         writer.write("{\"actionT\":\"sent\"," + "\"amount\":" + money + ",\"user\":" + "\"" + user2.username + "\"" + ",\"date\":" + "\"" + date + "\"" + "}\n");
-        writer2.write("{\"actionT\":\"recived\"," + "\"amount\":" +money +",\"user\":" + "\"" + user.username + "\"" + ",\"date\":" + "\"" + date + "\"" + "}\n");
+        writer2.write("{\"actionT\":\"recived\"," + "\"amount\":" + money + ",\"user\":" + "\"" + user.username + "\"" + ",\"date\":" + "\"" + date + "\"" + "}\n");
         userInfoEditor(user);
         userInfoEditor(user2);
         writer.close();

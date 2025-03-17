@@ -7,6 +7,11 @@ public class App {
     public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
         System.out.println("type help to get guide");
+        File maindic= new File("Bank");
+        maindic.mkdir();
+        File usersdic = new File("Bank\\usersfiles");
+        usersdic.mkdir();
+
         while(sc.hasNextLine()){
             
 
@@ -23,7 +28,8 @@ public class App {
                         System.out.print("Select your user name:");
                         String a = sc.next();
                         System.out.print("Select your user password:");
-                        String b = sc.next();
+                        String b1 = sc.next();
+                        String b = Password.hashpassword(b1);
                         new User(a , b);
                     }
                     break;
@@ -36,7 +42,8 @@ public class App {
                         System.out.print("Enter your user name:");
                         String a = sc.next();
                         System.out.print("Enter your user password:");
-                        String b = sc.next();
+                        String b1 = sc.next();
+                        String b = Password.hashpassword(b1);
                         if (!Bank.checkUsername(a)) {
                         System.out.println("Username dosent exist");
                         break;
@@ -135,7 +142,14 @@ public class App {
                     }
                     User user2 = Bank.userInfoReader(s2);
                     System.out.println("Eneter amount of money you want to transfer:");
-                    int m = sc.nextInt();
+                    int m = 0;
+                    try{
+                         m = sc.nextInt();
+                    }catch(Exception e){
+                        System.out.println("invalid input");
+                        break;
+                    }
+                    
                     if(m > loggedinUser.wealth){
                         System.out.println("not enought asset");
                         break;
@@ -165,7 +179,7 @@ public class App {
 
 
                 case "help":
-                System.out.println("to close program type \"closeprogram\"\nto logout type \"logout\"\nto cancel an opration type \"cancel\"\nto delete account type deleteuser");
+                System.out.println("to close program type \"closeprogram\"\nto logout type \"logout\"\nto cancel an opration type \"cancel\"\nto delete account type \"deleteuser\"");
                     break;
                 case "closeprogram":
                     return;

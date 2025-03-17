@@ -57,10 +57,10 @@ public class JsonParser {
         return objectReader(myStringScanner);
     }
     
-    public static void main(String[] args) {
+   /*  public static void main(String[] args) {
         System.out.println(jsonReader("{\"username\":\"khodam\",\"password\":\"spclwcv\",\"wealth\":0}"));
         
-    }
+    } */
 
 
 

@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Password",
+            "request": "launch",
+            "mainClass": "Password",
+            "projectName": "BankAccount_3e7a9bc4"
+        },
+        {
+            "type": "java",
             "name": "Dategiver",
             "request": "launch",
             "mainClass": "Dategiver",

@@ -27,13 +27,14 @@ public class User {
         this.username = a;
         this.password = b;
         int inte = Integer.valueOf(c);
-        this.wealth = inte;
+        this.wealth = inte; 
+        
     } 
     public  User(String a , String b){
         this.username = a;
         this.password = b;
         this.wealth = 0;
-        File tempFile = new File(a +".txt");
+        File tempFile = new File("Bank\\usersfiles\\"+ a +".txt");
         try{
              if(tempFile.createNewFile()){
                 userWriter(tempFile, this);
@@ -43,6 +44,7 @@ public class User {
              }
              
         }catch(IOException e){
+            System.out.println(e);
             System.out.println("Coudnt creat your account");
         }
     }
